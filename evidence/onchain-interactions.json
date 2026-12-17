@@ -148,5 +148,17 @@
     "hash": "0x452e1b33b77bc74e2933a8ec4e38420770704f1b51c6fa5bf4cf3e0455939586",
     "blockNumber": 12356155,
     "status": 1
+  },
+  {
+    "label": "Finalize staking bucket median",
+    "hash": "0x003e5c8dfe7c7f0d39db365704936ea569baec2119489a28ee3378f5ac8331c1",
+    "blockNumber": 12356163,
+    "status": 1
+  },
+  {
+    "label": "Optimistic settle uncontested reward",
+    "hash": "0xb9cebc25534dbe9fdb60b801c0abb1fb9419f6faa2482c2705742e6a988f7040",
+    "blockNumber": 12356193,
+    "status": 1
   }
 ]
