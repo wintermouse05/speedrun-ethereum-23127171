@@ -1,0 +1,100 @@
+No contracts to compile
+
+Running Solidity tests
+
+
+Running Mocha tests
+
+
+  🚩 Challenge: ⚖️ 🪙 DEX
+    Checkpoint2: ⚖️ Reserves + init() + getLiquidity()
+      ✔ Checkpoint2: totalLiquidity starts at 0 and init sets it to msg.value
+      ✔ Checkpoint2: init reverts on second call with DexAlreadyInitialized
+      ✔ Checkpoint2: getLiquidity returns the LP balance for an address
+    Checkpoint3: 🤑 price()
+      ✔ Checkpoint3: calculates price correctly (includes 0.3% fee)
+    Checkpoint4: 🤝 Trading (ethToToken + tokenToEth)
+      ✔ Checkpoint4: ethToToken reverts on 0 ETH with InvalidEthAmount
+      ✔ Checkpoint4: ethToToken emits EthToTokenSwap and transfers tokens
+      ✔ Checkpoint4: tokenToEth reverts on 0 tokens with InvalidTokenAmount
+      ✔ Checkpoint4: tokenToEth emits TokenToEthSwap and transfers ETH out
+    Checkpoint5: 🌊 Liquidity (deposit + withdraw)
+      ✔ Checkpoint5: deposit reverts on 0 ETH with InvalidEthAmount
+      ✔ Checkpoint5: deposit increases totalLiquidity and emits LiquidityProvided
+      ✔ Checkpoint5: withdraw reverts if sender lacks liquidity (InsufficientLiquidity)
+      ✔ Checkpoint5: withdraw emits LiquidityRemoved and decreases totalLiquidity
+
+  ProtectedDEX extension — output bounds and deadlines
+    ✔ executes ETH to BAL at the quoted bound and emits protection parameters
+    ✔ executes BAL to ETH using approve and the protected entrypoint
+    ✔ reverts a stale ETH quote after another trade; reserves and token balances roll back
+    ✔ rolls back token transfers and allowance use when a stale BAL quote fails
+    ✔ rejects an expired order before receiving tokens or swapping
+    ✔ rejects zero minimum output in both directions
+
+
+  18 passing (597ms)
+
+
+18 passing (18 mocha)
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                            Gas Usage Statistics                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+╔════════════════════════════════════════════════════════════════════════════╗
+║ contracts/Balloons.sol:Balloons                                            ║
+╟─────────────────────┬─────────┬─────────┬─────────┬─────────┬──────────────╢
+║ Function name       │ Min     │ Average │ Median  │ Max     │ #calls       ║
+╟─────────────────────┼─────────┼─────────┼─────────┼─────────┼──────────────╢
+║ allowance           │ 24611   │ 24611   │ 24611   │ 24611   │ 2            ║
+║ approve             │ 29267   │ 45693   │ 46379   │ 46379   │ 25           ║
+║ balanceOf           │ 23979   │ 23990   │ 23991   │ 23991   │ 11           ║
+║ transfer            │ 51602   │ 51613   │ 51614   │ 51626   │ 24           ║
+╟─────────────────────┼─────────┼─────────┼─────────┼─────────┼──────────────╢
+║ Deployment          │ Min     │ Average │ Median  │ Max     │ #deployments ║
+╟─────────────────────┼─────────┼─────────┼─────────┼─────────┼──────────────╢
+║                     │ 544588  │ 544588  │ 544588  │ 544588  │ 18           ║
+╟─────────────────────┼─────────┼─────────┴─────────┴─────────┴──────────────╢
+║ Bytecode size       │ 1785    │                                            ║
+╚═════════════════════╧═════════╧════════════════════════════════════════════╝
+╔════════════════════════════════════════════════════════════════════════════╗
+║ contracts/DEX.sol:DEX                                                      ║
+╟─────────────────────┬─────────┬─────────┬─────────┬─────────┬──────────────╢
+║ Function name       │ Min     │ Average │ Median  │ Max     │ #calls       ║
+╟─────────────────────┼─────────┼─────────┼─────────┼─────────┼──────────────╢
+║ deposit             │ 76858   │ 76858   │ 76858   │ 76858   │ 1            ║
+║ ethToToken          │ 50220   │ 50220   │ 50220   │ 50220   │ 1            ║
+║ getLiquidity        │ 23920   │ 23920   │ 23920   │ 23920   │ 3            ║
+║ init                │ 107071  │ 107071  │ 107071  │ 107071  │ 11           ║
+║ price               │ 22660   │ 22660   │ 22660   │ 22660   │ 3            ║
+║ tokenToEth          │ 60523   │ 60523   │ 60523   │ 60523   │ 1            ║
+║ totalLiquidity      │ 23347   │ 23347   │ 23347   │ 23347   │ 6            ║
+║ withdraw            │ 64561   │ 64561   │ 64561   │ 64561   │ 1            ║
+╟─────────────────────┼─────────┼─────────┼─────────┼─────────┼──────────────╢
+║ Deployment          │ Min     │ Average │ Median  │ Max     │ #deployments ║
+╟─────────────────────┼─────────┼─────────┼─────────┼─────────┼──────────────╢
+║                     │ 841325  │ 841336  │ 841337  │ 841337  │ 12           ║
+╟─────────────────────┼─────────┼─────────┴─────────┴─────────┴──────────────╢
+║ Bytecode size       │ 3647    │                                            ║
+╚═════════════════════╧═════════╧════════════════════════════════════════════╝
+╔════════════════════════════════════════════════════════════════════════════╗
+║ contracts/ProtectedDEX.sol:ProtectedDEX                                    ║
+╟─────────────────────┬─────────┬─────────┬─────────┬─────────┬──────────────╢
+║ Function name       │ Min     │ Average │ Median  │ Max     │ #calls       ║
+╟─────────────────────┼─────────┼─────────┼─────────┼─────────┼──────────────╢
+║ ethToToken          │ 50204   │ 50204   │ 50204   │ 50204   │ 1            ║
+║ ethToTokenProtected │ 52683   │ 52683   │ 52683   │ 52683   │ 1            ║
+║ init                │ 107128  │ 107128  │ 107128  │ 107128  │ 6            ║
+║ quoteEthToToken     │ 27622   │ 27622   │ 27622   │ 27622   │ 2            ║
+║ quoteTokenToEth     │ 27553   │ 27553   │ 27553   │ 27553   │ 2            ║
+║ tokenToEth          │ 60506   │ 60506   │ 60506   │ 60506   │ 1            ║
+║ tokenToEthProtected │ 62992   │ 62992   │ 62992   │ 62992   │ 1            ║
+╟─────────────────────┼─────────┼─────────┼─────────┼─────────┼──────────────╢
+║ Deployment          │ Min     │ Average │ Median  │ Max     │ #deployments ║
+╟─────────────────────┼─────────┼─────────┼─────────┼─────────┼──────────────╢
+║                     │ 1021410 │ 1021420 │ 1021422 │ 1021422 │ 6            ║
+╟─────────────────────┼─────────┼─────────┴─────────┴─────────┴──────────────╢
+║ Bytecode size       │ 4482    │                                            ║
+╚═════════════════════╧═════════╧════════════════════════════════════════════╝
+
+

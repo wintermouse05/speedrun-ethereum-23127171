@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><style>body{font:24px Arial;background:#edf8f9;color:#153e44;padding:60px 100px;line-height:1.5}h1{font-size:44px}h2{font-size:32px}pre{font:20px monospace;background:white;padding:30px;border-radius:20px;white-space:pre-wrap}section{margin:60px 0}a{color:#087c81}</style><h1>23127171 · Challenge 4 mở rộng</h1><h2>18/18 test đạt · kết quả kiểm thử thực tế</h2><pre>12 tests DEX gốc: PASS
+
+ProtectedDEX extension — output bounds and deadlines
+    ✔ executes ETH to BAL at the quoted bound and emits protection parameters
+    ✔ executes BAL to ETH using approve and the protected entrypoint
+    ✔ reverts a stale ETH quote after another trade; reserves and token balances roll back
+    ✔ rolls back token transfers and allowance use when a stale BAL quote fails
+    ✔ rejects an expired order before receiving tokens or swapping
+    ✔ rejects zero minimum output in both directions
+
+
+  18 passing (597ms)</pre><section id="limits"><h2>Phạm vi & giới hạn</h2><p>• Hai entrypoint mới: ethToTokenProtected và tokenToEthProtected.</p><p>• Minimum output: giới hạn đầu ra xấu nhất so với báo giá đã chốt.</p><p>• Deadline: kiểm tra theo thời gian block.</p><p>• Hàm gốc vẫn tồn tại để tương thích.</p><p>• Không loại bỏ mọi MEV và không thay thế oracle giá thị trường.</p><p>• Video: giao dịch thật trên Hardhat cục bộ — chain ID 31337.</p><p>Nguồn: speedrunethereum.com/challenge/dex<br>developers.uniswap.org/docs/protocols/v2/concepts/pricing</p><p>Repo: github.com/wintermouse05/speedrun-ethereum-23127171</p></section>

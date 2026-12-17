@@ -1,0 +1,54 @@
+{
+  "network": "Hardhat local",
+  "chainId": 31337,
+  "account": "0xf2686A8C9A0cD531EDA4113c290D769305695594",
+  "contract": "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9",
+  "actions": [
+    {
+      "action": "Seed disposable local burner wallet with 20 test ETH and 50 BAL",
+      "account": "0xf2686A8C9A0cD531EDA4113c290D769305695594",
+      "tokenTransfer": "0x6baf66e615ff1c06479d663d404535d69a8fa23fd4c4e0736150a35f9e8af3c4"
+    },
+    {
+      "action": "ethToTokenProtected",
+      "blockNumber": 9,
+      "transactions": [
+        "0x985489fdc27e06b69d36a3c2a5970435e170858b666992a8aa76fe9c47c6e7b9"
+      ]
+    },
+    {
+      "action": "competing wallet buys with 2 ETH",
+      "hash": "0x12fcff8898d0b49a440839bf6d1c273ac0abb2ba75e5a44fde56bfb33318048b",
+      "blockNumber": 10
+    },
+    {
+      "action": "ethToTokenProtected",
+      "blockNumber": 11,
+      "transactions": [
+        "0x99b9e46241738b5ddc1382d6a28729759bbdaf3648bf347db0d1bd19f15a8313"
+      ]
+    },
+    {
+      "action": "tokenToEthProtected",
+      "blockNumber": 14,
+      "transactions": [
+        "0x3558da5e14d891501ec75b8d5c2be5f5f019ce3890332f422136b7837cf0008b"
+      ]
+    },
+    {
+      "action": "deposit",
+      "blockNumber": 15,
+      "transactions": [
+        "0x2b2e6c671c0434404bf101eb7539b157b5e6976312b5bdec1e582d3fe93c4a35"
+      ]
+    },
+    {
+      "action": "withdraw",
+      "blockNumber": 16,
+      "transactions": [
+        "0x5279744c6b8a4bef25110ca05956a27e80a08edc756b926b8fd38fc68efda7f0"
+      ]
+    }
+  ],
+  "pageErrors": []
+}

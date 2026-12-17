@@ -16,3 +16,6 @@ node_modules/
 **/.DS_Store
 **/deployments/default/
 **/deployments/localhost/
+
+# Python helpers used for recording
+__pycache__/

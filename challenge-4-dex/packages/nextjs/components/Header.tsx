@@ -18,6 +18,7 @@ type HeaderMenuLink = {
 };
 
 export const menuLinks: HeaderMenuLink[] = [
+  { label: 'DEX mở rộng', href: '/protected-dex', icon: <KeyIcon className="h-4 w-4" /> },
   {
     label: 'Home',
     href: '/'

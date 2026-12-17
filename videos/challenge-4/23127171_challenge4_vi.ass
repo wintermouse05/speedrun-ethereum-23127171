@@ -1,0 +1,30 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,32,&H00FFFFFF,&H000000FF,&H00202020,&H80000000,0,0,0,0,100,100,0,0,1,1,0,2,60,60,26,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:16.25,Default,,0,0,0,,Challenge 4: xây dựng DEX theo mô hình AMM.\NVideo demo phần mở rộng của sinh viên 23127171; chạy trên Hardhat cục bộ.
+Dialogue: 0,0:00:16.25,0:00:32.25,Default,,0,0,0,,Pool giữ hai tài sản ETH và BAL. Giá được xác định từ dự trữ,\Nkhông cần sổ lệnh mua và bán tập trung.
+Dialogue: 0,0:00:32.25,0:00:48.25,Default,,0,0,0,,Công thức x × y = k mô tả đường cong AMM.\NPhí 0,3% được giữ trong pool; vì vậy k có thể tăng sau swap.
+Dialogue: 0,0:00:48.53,0:01:03.53,Default,,0,0,0,,Phần mở rộng thêm minimum received và deadline.\NPrice impact của chính lệnh khác với slippage giữa báo giá và thực thi.
+Dialogue: 0,0:01:03.81,0:01:19.81,Default,,0,0,0,,Với 0,1 ETH và tolerance 0,5%, giao diện chốt đầu ra dự kiến,\Nmức nhận tối thiểu và thời hạn dựa trên thời gian block.
+Dialogue: 0,0:01:20.53,0:01:36.53,Default,,0,0,0,,Swap ETH → BAL thành công. Dự trữ thay đổi và hash giao dịch xuất hiện.\NĐây là giao dịch thực trên EVM Hardhat, không dùng tài sản mạng chính.
+Dialogue: 0,0:01:36.86,0:01:51.86,Default,,0,0,0,,Tăng kích thước lệnh lên 1 ETH làm price impact tăng.\NPool càng nhỏ so với lệnh thì mức tác động giá càng lớn.
+Dialogue: 0,0:01:53.04,0:02:09.04,Default,,0,0,0,,Một ví thứ hai vừa swap 2 ETH, làm thay đổi dự trữ.\NBáo giá đã chốt của ví thứ nhất được giữ nguyên để kiểm tra bảo vệ.
+Dialogue: 0,0:02:09.31,0:02:27.31,Default,,0,0,0,,Lệnh bị từ chối: InsufficientOutput. Đầu ra hiện tại thấp hơn minimum.\NMô phỏng trước khi ký nên lệnh này chưa gửi và không tốn gas.
+Dialogue: 0,0:02:28.34,0:02:43.34,Default,,0,0,0,,Chốt lại theo dự trữ mới và gửi lệnh: swap thành công.\NMinimum output giới hạn mức xấu đi so với báo giá người dùng chấp nhận.
+Dialogue: 0,0:02:43.64,0:02:55.64,Default,,0,0,0,,Tiếp theo thử thời hạn 0,05 phút, tương đương 3 giây.\NDemo tăng thời gian block bằng công cụ evm_increaseTime của Hardhat.
+Dialogue: 0,0:02:55.92,0:03:10.92,Default,,0,0,0,,DeadlineExpired: block.timestamp đã vượt thời hạn đã chốt.\NMột lệnh cũ không được thực thi sau deadline.
+Dialogue: 0,0:03:12.40,0:03:30.40,Default,,0,0,0,,Hướng BAL → ETH cần approve trước, sau đó chốt báo giá và swap.\NCả hai hướng đều dùng minimum output và deadline.
+Dialogue: 0,0:03:31.42,0:03:47.42,Default,,0,0,0,,Nạp 0,1 ETH cùng lượng BAL theo tỷ lệ pool để nhận thêm LP.\NLP trong challenge là phần sở hữu được lưu bằng mapping.
+Dialogue: 0,0:03:48.11,0:04:04.11,Default,,0,0,0,,Rút 0,01 LP để nhận lại ETH và BAL theo phần sở hữu.\NCung cấp thanh khoản vẫn có rủi ro impermanent loss.
+Dialogue: 0,0:04:04.25,0:04:21.25,Default,,0,0,0,,18/18 test đạt: 12 test gốc và 6 test mới.\NTest xác nhận rollback số dư và allowance khi đầu ra không đạt yêu cầu.
+Dialogue: 0,0:04:21.30,0:04:39.30,Default,,0,0,0,,Giới hạn: các hàm cũ vẫn tồn tại; cần dùng entrypoint Protected.\NMinimum và deadline không loại bỏ mọi MEV hay thay thế oracle giá thị trường.
+Dialogue: 0,0:04:39.32,0:04:49.32,Default,,0,0,0,,Mã nguồn, nghiên cứu, log kiểm thử và file phụ đề được lưu cùng repo.\NKết thúc demo mở rộng Challenge 4 — 23127171.

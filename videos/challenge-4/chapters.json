@@ -1,0 +1,92 @@
+[
+  {
+    "startSeconds": 0.25,
+    "endSeconds": 16.25,
+    "caption": "Challenge 4: xây dựng DEX theo mô hình AMM.\nVideo demo phần mở rộng của sinh viên 23127171; chạy trên Hardhat cục bộ."
+  },
+  {
+    "startSeconds": 16.253,
+    "endSeconds": 32.253,
+    "caption": "Pool giữ hai tài sản ETH và BAL. Giá được xác định từ dự trữ,\nkhông cần sổ lệnh mua và bán tập trung."
+  },
+  {
+    "startSeconds": 32.254,
+    "endSeconds": 48.254,
+    "caption": "Công thức x × y = k mô tả đường cong AMM.\nPhí 0,3% được giữ trong pool; vì vậy k có thể tăng sau swap."
+  },
+  {
+    "startSeconds": 48.528,
+    "endSeconds": 63.528,
+    "caption": "Phần mở rộng thêm minimum received và deadline.\nPrice impact của chính lệnh khác với slippage giữa báo giá và thực thi."
+  },
+  {
+    "startSeconds": 63.81,
+    "endSeconds": 79.81,
+    "caption": "Với 0,1 ETH và tolerance 0,5%, giao diện chốt đầu ra dự kiến,\nmức nhận tối thiểu và thời hạn dựa trên thời gian block."
+  },
+  {
+    "startSeconds": 80.528,
+    "endSeconds": 96.528,
+    "caption": "Swap ETH → BAL thành công. Dự trữ thay đổi và hash giao dịch xuất hiện.\nĐây là giao dịch thực trên EVM Hardhat, không dùng tài sản mạng chính."
+  },
+  {
+    "startSeconds": 96.858,
+    "endSeconds": 111.858,
+    "caption": "Tăng kích thước lệnh lên 1 ETH làm price impact tăng.\nPool càng nhỏ so với lệnh thì mức tác động giá càng lớn."
+  },
+  {
+    "startSeconds": 113.039,
+    "endSeconds": 129.039,
+    "caption": "Một ví thứ hai vừa swap 2 ETH, làm thay đổi dự trữ.\nBáo giá đã chốt của ví thứ nhất được giữ nguyên để kiểm tra bảo vệ."
+  },
+  {
+    "startSeconds": 129.314,
+    "endSeconds": 147.314,
+    "caption": "Lệnh bị từ chối: InsufficientOutput. Đầu ra hiện tại thấp hơn minimum.\nMô phỏng trước khi ký nên lệnh này chưa gửi và không tốn gas."
+  },
+  {
+    "startSeconds": 148.34,
+    "endSeconds": 163.34,
+    "caption": "Chốt lại theo dự trữ mới và gửi lệnh: swap thành công.\nMinimum output giới hạn mức xấu đi so với báo giá người dùng chấp nhận."
+  },
+  {
+    "startSeconds": 163.642,
+    "endSeconds": 175.642,
+    "caption": "Tiếp theo thử thời hạn 0,05 phút, tương đương 3 giây.\nDemo tăng thời gian block bằng công cụ evm_increaseTime của Hardhat."
+  },
+  {
+    "startSeconds": 175.925,
+    "endSeconds": 190.925,
+    "caption": "DeadlineExpired: block.timestamp đã vượt thời hạn đã chốt.\nMột lệnh cũ không được thực thi sau deadline."
+  },
+  {
+    "startSeconds": 192.405,
+    "endSeconds": 210.405,
+    "caption": "Hướng BAL → ETH cần approve trước, sau đó chốt báo giá và swap.\nCả hai hướng đều dùng minimum output và deadline."
+  },
+  {
+    "startSeconds": 211.416,
+    "endSeconds": 227.416,
+    "caption": "Nạp 0,1 ETH cùng lượng BAL theo tỷ lệ pool để nhận thêm LP.\nLP trong challenge là phần sở hữu được lưu bằng mapping."
+  },
+  {
+    "startSeconds": 228.113,
+    "endSeconds": 244.113,
+    "caption": "Rút 0,01 LP để nhận lại ETH và BAL theo phần sở hữu.\nCung cấp thanh khoản vẫn có rủi ro impermanent loss."
+  },
+  {
+    "startSeconds": 244.249,
+    "endSeconds": 261.249,
+    "caption": "18/18 test đạt: 12 test gốc và 6 test mới.\nTest xác nhận rollback số dư và allowance khi đầu ra không đạt yêu cầu."
+  },
+  {
+    "startSeconds": 261.303,
+    "endSeconds": 279.303,
+    "caption": "Giới hạn: các hàm cũ vẫn tồn tại; cần dùng entrypoint Protected.\nMinimum và deadline không loại bỏ mọi MEV hay thay thế oracle giá thị trường."
+  },
+  {
+    "startSeconds": 279.317,
+    "endSeconds": 289.317,
+    "caption": "Mã nguồn, nghiên cứu, log kiểm thử và file phụ đề được lưu cùng repo.\nKết thúc demo mở rộng Challenge 4 — 23127171."
+  }
+]

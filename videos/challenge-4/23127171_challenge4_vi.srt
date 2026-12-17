@@ -1,0 +1,89 @@
+1
+00:00:00,250 --> 00:00:16,250
+Challenge 4: xây dựng DEX theo mô hình AMM.
+Video demo phần mở rộng của sinh viên 23127171; chạy trên Hardhat cục bộ.
+
+2
+00:00:16,253 --> 00:00:32,253
+Pool giữ hai tài sản ETH và BAL. Giá được xác định từ dự trữ,
+không cần sổ lệnh mua và bán tập trung.
+
+3
+00:00:32,254 --> 00:00:48,254
+Công thức x × y = k mô tả đường cong AMM.
+Phí 0,3% được giữ trong pool; vì vậy k có thể tăng sau swap.
+
+4
+00:00:48,528 --> 00:01:03,528
+Phần mở rộng thêm minimum received và deadline.
+Price impact của chính lệnh khác với slippage giữa báo giá và thực thi.
+
+5
+00:01:03,810 --> 00:01:19,810
+Với 0,1 ETH và tolerance 0,5%, giao diện chốt đầu ra dự kiến,
+mức nhận tối thiểu và thời hạn dựa trên thời gian block.
+
+6
+00:01:20,528 --> 00:01:36,528
+Swap ETH → BAL thành công. Dự trữ thay đổi và hash giao dịch xuất hiện.
+Đây là giao dịch thực trên EVM Hardhat, không dùng tài sản mạng chính.
+
+7
+00:01:36,858 --> 00:01:51,858
+Tăng kích thước lệnh lên 1 ETH làm price impact tăng.
+Pool càng nhỏ so với lệnh thì mức tác động giá càng lớn.
+
+8
+00:01:53,039 --> 00:02:09,039
+Một ví thứ hai vừa swap 2 ETH, làm thay đổi dự trữ.
+Báo giá đã chốt của ví thứ nhất được giữ nguyên để kiểm tra bảo vệ.
+
+9
+00:02:09,314 --> 00:02:27,314
+Lệnh bị từ chối: InsufficientOutput. Đầu ra hiện tại thấp hơn minimum.
+Mô phỏng trước khi ký nên lệnh này chưa gửi và không tốn gas.
+
+10
+00:02:28,340 --> 00:02:43,340
+Chốt lại theo dự trữ mới và gửi lệnh: swap thành công.
+Minimum output giới hạn mức xấu đi so với báo giá người dùng chấp nhận.
+
+11
+00:02:43,642 --> 00:02:55,642
+Tiếp theo thử thời hạn 0,05 phút, tương đương 3 giây.
+Demo tăng thời gian block bằng công cụ evm_increaseTime của Hardhat.
+
+12
+00:02:55,925 --> 00:03:10,925
+DeadlineExpired: block.timestamp đã vượt thời hạn đã chốt.
+Một lệnh cũ không được thực thi sau deadline.
+
+13
+00:03:12,405 --> 00:03:30,405
+Hướng BAL → ETH cần approve trước, sau đó chốt báo giá và swap.
+Cả hai hướng đều dùng minimum output và deadline.
+
+14
+00:03:31,416 --> 00:03:47,416
+Nạp 0,1 ETH cùng lượng BAL theo tỷ lệ pool để nhận thêm LP.
+LP trong challenge là phần sở hữu được lưu bằng mapping.
+
+15
+00:03:48,113 --> 00:04:04,113
+Rút 0,01 LP để nhận lại ETH và BAL theo phần sở hữu.
+Cung cấp thanh khoản vẫn có rủi ro impermanent loss.
+
+16
+00:04:04,249 --> 00:04:21,249
+18/18 test đạt: 12 test gốc và 6 test mới.
+Test xác nhận rollback số dư và allowance khi đầu ra không đạt yêu cầu.
+
+17
+00:04:21,303 --> 00:04:39,303
+Giới hạn: các hàm cũ vẫn tồn tại; cần dùng entrypoint Protected.
+Minimum và deadline không loại bỏ mọi MEV hay thay thế oracle giá thị trường.
+
+18
+00:04:39,317 --> 00:04:49,317
+Mã nguồn, nghiên cứu, log kiểm thử và file phụ đề được lưu cùng repo.
+Kết thúc demo mở rộng Challenge 4 — 23127171.

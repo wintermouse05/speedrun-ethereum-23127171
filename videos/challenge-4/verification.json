@@ -1,0 +1,35 @@
+{
+  "studentId": "23127171",
+  "topic": "Challenge 4 — constant-product AMM",
+  "extension": "Minimum received and deadline",
+  "network": "Hardhat local",
+  "chainId": 31337,
+  "narration": false,
+  "subtitleLanguage": "vi",
+  "tests": {
+    "original": 12,
+    "extension": 6,
+    "passed": 18,
+    "failed": 0
+  },
+  "frontendTypecheck": "passed",
+  "recording": "Browser screen recording of actual EVM transactions",
+  "sources": [
+    "https://speedrunethereum.com/challenge/dex",
+    "https://developers.uniswap.org/docs/protocols/v2/concepts/pricing",
+    "https://developers.uniswap.org/docs/get-started/concepts/how-uniswap-works",
+    "https://developers.uniswap.org/docs/protocols/v2/concepts/understanding-returns"
+  ],
+  "videoFile": "23127171_challenge4_demo.mp4",
+  "videoSha256": "62c06dd92af6c810d90c7643e07dd74d5f70524131a1636e2c2ca75e77a43f66",
+  "videoBytes": 5107624,
+  "videoDuration": "00:04:49.60",
+  "width": 1920,
+  "height": 1080,
+  "fps": 25,
+  "videoCodec": "H.264",
+  "audioStreams": 0,
+  "subtitleCues": 18,
+  "fullVideoDecode": "passed",
+  "browserPageErrors": []
+}

@@ -38,3 +38,7 @@ Sepolia deployment addresses and creation transactions: [evidence/sepolia-deploy
 [Latest validated CI run](https://github.com/wintermouse05/speedrun-ethereum-23127171/actions/runs/50056896601) passed all six jobs. All 14 deployed contracts match the compiled runtime bytecode after masking constructor immutables; see [evidence/bytecode-verification.json](evidence/bytecode-verification.json).
 
 The local completion monitor is `speedchallenge-finish.service` (user systemd service, runs for up to six hours while this machine is on). It checks the already submitted Etherscan verification jobs, submits challenges when verified source and live applications are available, and updates the PDF and pushes evidence whenever a challenge review status changes. It stops after all six are accepted. Inspect it with `systemctl --user status speedchallenge-finish` or `journalctl --user -u speedchallenge-finish`. Current external review states are always in `evidence/submissions.json`; passing local tests does not imply an accepted public submission.
+
+## Challenge 4 — mở rộng và video demo
+
+Bổ sung `ProtectedDEX` và giao diện `/protected-dex`: swap có mức nhận tối thiểu, thời hạn giao dịch và báo giá được chốt. [Nghiên cứu AMM và phạm vi bảo vệ](docs/challenge-4-extension.md). [Video demo có phụ đề tiếng Việt](videos/challenge-4/README.md).
