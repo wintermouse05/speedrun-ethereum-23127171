@@ -7,5 +7,5 @@ export default deployScript(async env => {
     artifact: artifacts.RiggedRoll,
     args: [diceGame.address],
   });
-  await env.tx({ account: env.namedAccounts.deployer, to: riggedRoll.address, value: parseEther("0.01") });
+  await env.tx({ account: env.namedAccounts.deployer, to: riggedRoll.address, value: parseEther("0.005") });
 }, { tags: ["RiggedRoll"] });

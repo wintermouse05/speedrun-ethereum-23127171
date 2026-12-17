@@ -14,7 +14,7 @@ export const WhitelistRow = ({ address }: WhitelistRowProps) => {
   const selectedNetwork = useSelectedNetwork();
 
   const { data, refetch } = useReadContract({
-    address: address,
+    address: address as `0x${string}`,
     abi: SIMPLE_ORACLE_ABI,
     functionName: "getPrice",
     query: {
@@ -52,11 +52,11 @@ export const WhitelistRow = ({ address }: WhitelistRowProps) => {
   return (
     <tr className={`table-fixed`}>
       <td>
-        <Address address={address} size="sm" format="short" onlyEnsOrAddress={true} />
+        <Address address={address as `0x${string}`} size="sm" format="short" onlyEnsOrAddress={true} />
       </td>
       <EditableCell
         value={lastReportedPriceFormatted}
-        address={address}
+        address={address as `0x${string}`}
         highlightColor={getHighlightColorForPrice(data?.[0], medianPrice)}
       />
       <HighlightedCell value={0} highlightColor={""}>

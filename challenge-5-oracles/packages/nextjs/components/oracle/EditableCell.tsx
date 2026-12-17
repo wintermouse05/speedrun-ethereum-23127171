@@ -46,7 +46,7 @@ export const EditableCell = ({ value, address, highlightColor = "" }: EditableCe
     try {
       await writeContractAsync({
         abi: SIMPLE_ORACLE_ABI,
-        address: address,
+        address: address as `0x${string}`,
         functionName: "setPrice",
         args: [parseEther(parsedValue.toString())],
       });
@@ -66,7 +66,7 @@ export const EditableCell = ({ value, address, highlightColor = "" }: EditableCe
     try {
       await writeContractAsync({
         abi: SIMPLE_ORACLE_ABI,
-        address: address,
+        address: address as `0x${string}`,
         functionName: "setPrice",
         args: [parseEther(parsedValue.toString())],
       });

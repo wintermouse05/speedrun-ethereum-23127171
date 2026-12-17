@@ -29,7 +29,7 @@ export const NodeRow = ({ address, bucketNumber, showInlineSettings }: NodeRowWi
     address: oracleTokenAddress as `0x${string}`,
     abi: erc20Abi,
     functionName: "balanceOf",
-    args: [address],
+    args: [address as `0x${string}`],
     query: { enabled: !!oracleTokenAddress, refetchInterval: 5000 },
   });
   const { data: minimumStake } = useScaffoldReadContract({
@@ -59,7 +59,7 @@ export const NodeRow = ({ address, bucketNumber, showInlineSettings }: NodeRowWi
   const { data: effectiveStake } = useScaffoldReadContract({
     contractName: "StakingOracle",
     functionName: "getEffectiveStake",
-    args: [address],
+    args: [address as `0x${string}`],
   }) as { data: bigint | undefined };
 
   // Get current bucket price
@@ -141,7 +141,7 @@ export const NodeRow = ({ address, bucketNumber, showInlineSettings }: NodeRowWi
       <tr className={isInsufficientStake ? "opacity-40" : ""}>
         <td>
           <div className="flex flex-col">
-            <Address address={address} size="sm" format="short" onlyEnsOrAddress={true} />
+            <Address address={address as `0x${string}`} size="sm" format="short" onlyEnsOrAddress={true} />
             <span className="text-xs opacity-70">{oraBalanceFormatted} ORA</span>
           </div>
         </td>

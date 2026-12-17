@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { NFTCard } from "./NFTCard";
+import type { Address as EthAddress } from "viem";
 import { useAccount } from "wagmi";
 import { useScaffoldContract, useScaffoldReadContract } from "~~/hooks/scaffold-eth";
 import { notification } from "~~/utils/scaffold-eth";
@@ -11,7 +12,7 @@ import { NFTMetaData } from "~~/utils/tokenization/nftsMetadata";
 export interface Collectible extends Partial<NFTMetaData> {
   id: number;
   uri: string;
-  owner: string;
+  owner: EthAddress;
 }
 
 export const MyHoldings = () => {

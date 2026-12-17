@@ -25,7 +25,7 @@ yarn deploy
 yarn start
 ```
 
-For Sepolia: fund a dedicated test wallet, run `yarn generate` or `yarn account:import`, then `yarn deploy --network sepolia`. Set `NEXT_PUBLIC_TARGET_NETWORK=sepolia` for the frontend. `SEPOLIA_RPC_URL` overrides the deployment RPC. The DEX deployment seeds 0.01 test ETH and 5 tokens. Dice Game funding uses 0.05 test ETH plus 0.01 for RiggedRoll.
+For Sepolia: fund a dedicated test wallet, run `yarn generate` or `yarn account:import`, then `yarn deploy --network sepolia`. Set `NEXT_PUBLIC_TARGET_NETWORK=sepolia` for the frontend. `SEPOLIA_RPC_URL` overrides the deployment RPC. The DEX deployment seeds 0.001 test ETH and 5 tokens. Dice Game funding uses 0.02 test ETH plus 0.005 for RiggedRoll.
 
 Original starter code, UI, and grading tests: [scaffold-eth/se-2-challenges](https://github.com/scaffold-eth/se-2-challenges), instantiated with create-eth 2.1.0. Completed contract implementations and deployment/UI changes were prepared with AI assistance. Original MIT license files are retained per challenge.
 
