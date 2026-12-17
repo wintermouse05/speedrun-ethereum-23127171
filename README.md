@@ -32,3 +32,5 @@ Original starter code, UI, and grading tests: [scaffold-eth/se-2-challenges](htt
 All 130 official tests pass: 3 + 13 + 13 + 8 + 12 + 81. All six frontends pass `yarn next:check-types`. Re-run all contract suites with `./scripts/test-all.sh`.
 
 Local test logs are in [evidence/tests](evidence/tests). Local tests and public submissions are separate milestones; public deployment and submission status will be recorded with actual URLs and screenshots when available. No private wallet keys are stored in this repository.
+
+Sepolia deployment addresses and creation transactions: [evidence/sepolia-deployments.json](evidence/sepolia-deployments.json). Actual on-chain interactions: [evidence/onchain-interactions.json](evidence/onchain-interactions.json). Submission status and screenshots: [evidence/submissions.json](evidence/submissions.json).

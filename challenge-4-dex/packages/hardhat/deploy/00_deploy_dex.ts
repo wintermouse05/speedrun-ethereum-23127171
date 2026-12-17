@@ -33,7 +33,10 @@ export default deployScript(
     const initialTokens = parseEther("5");
     const supply = await read(dex, { functionName: "totalLiquidity", args: [] });
     if (BigInt(supply) === 0n) {
-      await execute(balloons, { functionName: "approve", args: [dex.address, initialTokens], account: deployer });
+      const allowance = await read(balloons, { functionName: "allowance", args: [deployer, dex.address] });
+      if (allowance < initialTokens) {
+        await execute(balloons, { functionName: "approve", args: [dex.address, initialTokens], account: deployer });
+      }
       await execute(dex, { functionName: "init", args: [initialTokens], value: parseEther("0.001"), account: deployer });
     }
 

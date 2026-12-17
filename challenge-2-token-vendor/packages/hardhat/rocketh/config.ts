@@ -10,6 +10,9 @@ export const config = {
     },
   },
   data: {},
+  chains: {
+    11155111: { confirmationsRequired: 1 },
+  },
   signerProtocols: {
     privateKey,
   },
