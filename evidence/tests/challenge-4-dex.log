@@ -1,0 +1,74 @@
+Downloading solc 0.8.20
+
+Compiled 2 Solidity files with solc 0.8.20 (evm target: shanghai)
+
+Running Solidity tests
+
+
+Running Mocha tests
+
+
+  🚩 Challenge: ⚖️ 🪙 DEX
+    Checkpoint2: ⚖️ Reserves + init() + getLiquidity()
+      ✔ Checkpoint2: totalLiquidity starts at 0 and init sets it to msg.value (60ms)
+      ✔ Checkpoint2: init reverts on second call with DexAlreadyInitialized (46ms)
+      ✔ Checkpoint2: getLiquidity returns the LP balance for an address
+    Checkpoint3: 🤑 price()
+      ✔ Checkpoint3: calculates price correctly (includes 0.3% fee)
+    Checkpoint4: 🤝 Trading (ethToToken + tokenToEth)
+      ✔ Checkpoint4: ethToToken reverts on 0 ETH with InvalidEthAmount
+      ✔ Checkpoint4: ethToToken emits EthToTokenSwap and transfers tokens
+      ✔ Checkpoint4: tokenToEth reverts on 0 tokens with InvalidTokenAmount
+      ✔ Checkpoint4: tokenToEth emits TokenToEthSwap and transfers ETH out
+    Checkpoint5: 🌊 Liquidity (deposit + withdraw)
+      ✔ Checkpoint5: deposit reverts on 0 ETH with InvalidEthAmount
+      ✔ Checkpoint5: deposit increases totalLiquidity and emits LiquidityProvided
+      ✔ Checkpoint5: withdraw reverts if sender lacks liquidity (InsufficientLiquidity)
+      ✔ Checkpoint5: withdraw emits LiquidityRemoved and decreases totalLiquidity
+
+
+  12 passing (855ms)
+
+
+12 passing (12 mocha)
+
+╔════════════════════════════════════════════════════════════════════╗
+║                        Gas Usage Statistics                        ║
+╚════════════════════════════════════════════════════════════════════╝
+╔════════════════════════════════════════════════════════════════════╗
+║ contracts/Balloons.sol:Balloons                                    ║
+╟────────────────┬────────┬─────────┬────────┬────────┬──────────────╢
+║ Function name  │ Min    │ Average │ Median │ Max    │ #calls       ║
+╟────────────────┼────────┼─────────┼────────┼────────┼──────────────╢
+║ approve        │ 29267  │ 45060   │ 46379  │ 46379  │ 13           ║
+║ balanceOf      │ 23979  │ 23987   │ 23991  │ 23991  │ 3            ║
+║ transfer       │ 51602  │ 51608   │ 51608  │ 51614  │ 18           ║
+╟────────────────┼────────┼─────────┼────────┼────────┼──────────────╢
+║ Deployment     │ Min    │ Average │ Median │ Max    │ #deployments ║
+╟────────────────┼────────┼─────────┼────────┼────────┼──────────────╢
+║                │ 544588 │ 544588  │ 544588 │ 544588 │ 12           ║
+╟────────────────┼────────┼─────────┴────────┴────────┴──────────────╢
+║ Bytecode size  │ 1785   │                                          ║
+╚════════════════╧════════╧══════════════════════════════════════════╝
+╔════════════════════════════════════════════════════════════════════╗
+║ contracts/DEX.sol:DEX                                              ║
+╟────────────────┬────────┬─────────┬────────┬────────┬──────────────╢
+║ Function name  │ Min    │ Average │ Median │ Max    │ #calls       ║
+╟────────────────┼────────┼─────────┼────────┼────────┼──────────────╢
+║ deposit        │ 76858  │ 76858   │ 76858  │ 76858  │ 1            ║
+║ ethToToken     │ 50220  │ 50220   │ 50220  │ 50220  │ 1            ║
+║ getLiquidity   │ 23920  │ 23920   │ 23920  │ 23920  │ 3            ║
+║ init           │ 107071 │ 107071  │ 107071 │ 107071 │ 11           ║
+║ price          │ 22660  │ 22660   │ 22660  │ 22660  │ 3            ║
+║ tokenToEth     │ 60523  │ 60523   │ 60523  │ 60523  │ 1            ║
+║ totalLiquidity │ 23347  │ 23347   │ 23347  │ 23347  │ 6            ║
+║ withdraw       │ 64561  │ 64561   │ 64561  │ 64561  │ 1            ║
+╟────────────────┼────────┼─────────┼────────┼────────┼──────────────╢
+║ Deployment     │ Min    │ Average │ Median │ Max    │ #deployments ║
+╟────────────────┼────────┼─────────┼────────┼────────┼──────────────╢
+║                │ 841325 │ 841336  │ 841337 │ 841337 │ 12           ║
+╟────────────────┼────────┼─────────┴────────┴────────┴──────────────╢
+║ Bytecode size  │ 3647   │                                          ║
+╚════════════════╧════════╧══════════════════════════════════════════╝
+
+

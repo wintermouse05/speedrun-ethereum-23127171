@@ -1,0 +1,74 @@
+Downloading solc 0.8.20
+
+Compiled 2 Solidity files with solc 0.8.20 (evm target: shanghai)
+
+Running Solidity tests
+
+
+Running Mocha tests
+
+
+  🚩 Challenge: 🏵 Token Vendor 🤖
+    Checkpoint1: 🏵 Your Token (ERC20 mint + transfer)
+      ✔ Checkpoint1: mints exactly 1000 tokens (18 decimals) to the deployer (42ms)
+      ✔ Checkpoint1: can transfer tokens and balanceOf updates correctly
+    Checkpoint2: ⚖️ Vendor buyTokens()
+      ✔ Checkpoint2: tokensPerEth constant is 100
+      ✔ Checkpoint2: buyTokens reverts on 0 ETH with InvalidEthAmount
+      ✔ Checkpoint2: can buy 10 tokens for 0.1 ETH (and emits BuyTokens)
+      ✔ Checkpoint2: reverts if Vendor does not have enough tokens (InsufficientVendorTokenBalance)
+    Checkpoint3: 👑 Ownable + withdraw()
+      ✔ Checkpoint3: deployer is the owner
+      ✔ Checkpoint3: only owner can withdraw (non-owner is rejected)
+      ✔ Checkpoint3: withdraw sends all ETH in Vendor to the owner
+      ✔ Checkpoint3: withdraw reverts with EthTransferFailed if the owner can't receive ETH (89ms)
+    Checkpoint4: 🤔 Vendor buyback (sellTokens + approve)
+      ✔ Checkpoint4: sellTokens rejects amount == 0 (InvalidTokenAmount)
+      ✔ Checkpoint4: sellTokens reverts if Vendor lacks ETH liquidity (InsufficientVendorEthBalance)
+      ✔ Checkpoint4: approve + sellTokens returns correct ETH (and emits SellTokens)
+
+
+  13 passing (937ms)
+
+
+13 passing (13 mocha)
+
+╔═══════════════════════════════════════════════════════════════════════╗
+║                         Gas Usage Statistics                          ║
+╚═══════════════════════════════════════════════════════════════════════╝
+╔═══════════════════════════════════════════════════════════════════════╗
+║ contracts/Vendor.sol:Vendor                                           ║
+╟───────────────────┬────────┬─────────┬────────┬────────┬──────────────╢
+║ Function name     │ Min    │ Average │ Median │ Max    │ #calls       ║
+╟───────────────────┼────────┼─────────┼────────┼────────┼──────────────╢
+║ buyTokens         │ 56930  │ 56930   │ 56930  │ 56930  │ 4            ║
+║ owner             │ 23382  │ 23382   │ 23382  │ 23382  │ 1            ║
+║ sellTokens        │ 42210  │ 42210   │ 42210  │ 42210  │ 1            ║
+║ tokensPerEth      │ 21280  │ 21280   │ 21280  │ 21280  │ 1            ║
+║ transferOwnership │ 28592  │ 28592   │ 28592  │ 28592  │ 1            ║
+║ withdraw          │ 30472  │ 30472   │ 30472  │ 30472  │ 1            ║
+╟───────────────────┼────────┼─────────┼────────┼────────┼──────────────╢
+║ Deployment        │ Min    │ Average │ Median │ Max    │ #deployments ║
+╟───────────────────┼────────┼─────────┼────────┼────────┼──────────────╢
+║                   │ 461684 │ 461695  │ 461696 │ 461696 │ 11           ║
+╟───────────────────┼────────┼─────────┴────────┴────────┴──────────────╢
+║ Bytecode size     │ 1765   │                                          ║
+╚═══════════════════╧════════╧══════════════════════════════════════════╝
+╔═══════════════════════════════════════════════════════════════════════╗
+║ contracts/YourToken.sol:YourToken                                     ║
+╟───────────────────┬────────┬─────────┬────────┬────────┬──────────────╢
+║ Function name     │ Min    │ Average │ Median │ Max    │ #calls       ║
+╟───────────────────┼────────┼─────────┼────────┼────────┼──────────────╢
+║ approve           │ 46355  │ 46361   │ 46361  │ 46367  │ 2            ║
+║ balanceOf         │ 23991  │ 23991   │ 23991  │ 23991  │ 5            ║
+║ totalSupply       │ 23389  │ 23389   │ 23389  │ 23389  │ 1            ║
+║ transfer          │ 46826  │ 48422   │ 46826  │ 51614  │ 6            ║
+╟───────────────────┼────────┼─────────┼────────┼────────┼──────────────╢
+║ Deployment        │ Min    │ Average │ Median │ Max    │ #deployments ║
+╟───────────────────┼────────┼─────────┼────────┼────────┼──────────────╢
+║                   │ 544524 │ 544524  │ 544524 │ 544524 │ 13           ║
+╟───────────────────┼────────┼─────────┴────────┴────────┴──────────────╢
+║ Bytecode size     │ 1785   │                                          ║
+╚═══════════════════╧════════╧══════════════════════════════════════════╝
+
+

@@ -1,0 +1,16 @@
+.tools/
+node_modules/
+**/node_modules/
+**/.next/
+**/.env
+**/.env.*
+!**/.env.example
+**/cache/
+**/artifacts/
+**/types/
+**/generated/
+**/.vercel/
+**/tsconfig.tsbuildinfo
+**/.yarn/install-state.gz
+**/.yarn/unplugged/
+**/.DS_Store

@@ -1,0 +1,49 @@
+
+Compiled 1 Solidity file with solc 0.8.30 (evm target: prague)
+
+Running Solidity tests
+
+
+Running Mocha tests
+
+
+  🚩 Challenge: 🎟 Tokenization 🤓
+    YourCollectible
+	  🛰  Contract deployed on 0x5FbDB2315678afecb367f032d93F642f64180aa3
+      ✔ Should deploy the contract
+      mintItem()
+	  🧑‍🏫 Tester Address:  0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+	  ⚖️ Starting balance:  0
+	  🔨 Minting...
+	  🏷  mint tx:  0xb70f26de4fb496789914f8b267935922bebd3231f870db37b84548e2ab09a4c9
+	  ⏳ Waiting for confirmation...
+	  🔎 Checking new balance:  0
+        ✔ Should be able to mint an NFT
+        ✔ Should track tokens of owner by index
+
+
+  3 passing (646ms)
+
+
+3 passing (3 mocha)
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                            Gas Usage Statistics                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+╔════════════════════════════════════════════════════════════════════════════╗
+║ contracts/YourCollectible.sol:YourCollectible                              ║
+╟─────────────────────┬─────────┬─────────┬─────────┬─────────┬──────────────╢
+║ Function name       │ Min     │ Average │ Median  │ Max     │ #calls       ║
+╟─────────────────────┼─────────┼─────────┼─────────┼─────────┼──────────────╢
+║ balanceOf           │ 24062   │ 24062   │ 24062   │ 24062   │ 3            ║
+║ mintItem            │ 232442  │ 232442  │ 232442  │ 232442  │ 1            ║
+║ tokenOfOwnerByIndex │ 26550   │ 26550   │ 26550   │ 26550   │ 1            ║
+╟─────────────────────┼─────────┼─────────┼─────────┼─────────┼──────────────╢
+║ Deployment          │ Min     │ Average │ Median  │ Max     │ #deployments ║
+╟─────────────────────┼─────────┼─────────┼─────────┼─────────┼──────────────╢
+║                     │ 1455286 │ 1455286 │ 1455286 │ 1455286 │ 1            ║
+╟─────────────────────┼─────────┼─────────┴─────────┴─────────┴──────────────╢
+║ Bytecode size       │ 6122    │                                            ║
+╚═════════════════════╧═════════╧════════════════════════════════════════════╝
+
+

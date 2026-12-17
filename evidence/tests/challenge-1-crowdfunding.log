@@ -1,0 +1,73 @@
+Downloading solc 0.8.20
+Downloading solc 0.8.20 (WASM build)
+
+Compiled 2 Solidity files with solc 0.8.20 (evm target: shanghai)
+
+Running Solidity tests
+
+
+Running Mocha tests
+
+
+  🚩 Challenge: 📣 Crowdfunding App
+    CrowdFund
+      Checkpoint 1: 🤝 Contributing 💵
+        ✔ Checkpoint1: balances should go up when you contribute()
+        ✔ Checkpoint1: should emit a Contribution event with contributor + amount
+        ✔ Checkpoint1: should accumulate multiple contributions from the same user
+        ✔ Checkpoint1: should track balances independently per contributor
+        ✔ Checkpoint1: contract ETH balance should increase when someone contributes
+      Checkpoint 2: 📤 Withdrawing Funds
+        ✔ Checkpoint2: withdraw should revert with NotOpenToWithdraw() when withdrawals are not open
+        ✔ Checkpoint2: withdraw should send your full balance and zero-out your recorded balance (192ms)
+        ✔ Checkpoint2: withdrawing twice should not let you withdraw more than you contributed (181ms)
+      Checkpoint 3: 🔬 State Machine / Timing ⏱
+        ✔ Checkpoint3: execute() should revert with TooEarly() if called before the deadline
+        ✔ Checkpoint3: timeLeft should decrease as time moves forward (until it hits 0)
+        ✔ Checkpoint3: if enough is contributed and time has passed, execute() should complete()
+        ✔ Checkpoint3: if not enough is contributed and time has passed, execute() should enable withdraw
+      Checkpoint 4: 💵 Receive Function / UX 🙎
+        ✔ Checkpoint4: sending ETH directly to the contract should behave like contribute()
+
+
+  13 passing (1s)
+
+
+13 passing (13 mocha)
+
+╔════════════════════════════════════════════════════════════════════╗
+║                        Gas Usage Statistics                        ║
+╚════════════════════════════════════════════════════════════════════╝
+╔════════════════════════════════════════════════════════════════════╗
+║ contracts/CrowdFund.sol:CrowdFund                                  ║
+╟────────────────┬────────┬─────────┬────────┬────────┬──────────────╢
+║ Function name  │ Min    │ Average │ Median │ Max    │ #calls       ║
+╟────────────────┼────────┼─────────┼────────┼────────┼──────────────╢
+║ balances       │ 23947  │ 23947   │ 23947  │ 23947  │ 11           ║
+║ contribute     │ 39458  │ 55003   │ 56558  │ 56558  │ 11           ║
+║ execute        │ 52891  │ 56589   │ 56589  │ 60286  │ 2            ║
+║ openToWithdraw │ 23439  │ 23439   │ 23439  │ 23439  │ 259          ║
+║ timeLeft       │ 23376  │ 23511   │ 23556  │ 23556  │ 4            ║
+║ withdraw       │ 33171  │ 36696   │ 37871  │ 37871  │ 4            ║
+╟────────────────┼────────┼─────────┼────────┼────────┼──────────────╢
+║ Deployment     │ Min    │ Average │ Median │ Max    │ #deployments ║
+╟────────────────┼────────┼─────────┼────────┼────────┼──────────────╢
+║                │ 444815 │ 444826  │ 444827 │ 444827 │ 13           ║
+╟────────────────┼────────┼─────────┴────────┴────────┴──────────────╢
+║ Bytecode size  │ 1592   │                                          ║
+╚════════════════╧════════╧══════════════════════════════════════════╝
+╔════════════════════════════════════════════════════════════════════╗
+║ contracts/FundingRecipient.sol:FundingRecipient                    ║
+╟────────────────┬────────┬─────────┬────────┬────────┬──────────────╢
+║ Function name  │ Min    │ Average │ Median │ Max    │ #calls       ║
+╟────────────────┼────────┼─────────┼────────┼────────┼──────────────╢
+║ completed      │ 23360  │ 23360   │ 23360  │ 23360  │ 2            ║
+╟────────────────┼────────┼─────────┼────────┼────────┼──────────────╢
+║ Deployment     │ Min    │ Average │ Median │ Max    │ #deployments ║
+╟────────────────┼────────┼─────────┼────────┼────────┼──────────────╢
+║                │ 86955  │ 86955   │ 86955  │ 86955  │ 13           ║
+╟────────────────┼────────┼─────────┴────────┴────────┴──────────────╢
+║ Bytecode size  │ 155    │                                          ║
+╚════════════════╧════════╧══════════════════════════════════════════╝
+
+

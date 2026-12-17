@@ -1,0 +1,244 @@
+
+Compiled 1 Solidity file with solc 0.8.30 (evm target: prague)
+
+Running Solidity tests
+
+
+Running Mocha tests
+
+
+  OptimisticOracle
+    Checkpoint4
+      Deployment
+        ✔ Should deploy successfully
+        ✔ Should set the correct owner
+        ✔ Should have correct constants
+        ✔ Should start with nextAssertionId at 1
+        ✔ Should return correct assertionId for first assertion
+      Event Assertion
+        ✔ Should allow users to assert events with reward
+        ✔ Should reject assertions with insufficient reward
+      Outcome Proposal
+        ✔ Should allow proposing outcomes with correct bond
+        ✔ Should reject proposals with incorrect bond
+        ✔ Should reject duplicate proposals
+      Outcome Dispute
+        ✔ Should allow disputing outcomes with correct bond
+        ✔ Should reject disputes with incorrect bond
+        ✔ Should reject disputes after deadline
+        ✔ Should reject duplicate disputes
+      Start and End Time Logic
+        ✔ Should not allow proposal before startTime
+        ✔ Should not allow proposal after endTime
+        ✔ Should allow proposal only within [startTime, endTime]
+    Checkpoint5
+      Undisputed Reward Claiming
+        ✔ Should allow claiming undisputed rewards after deadline
+        ✔ Should reject claiming before deadline
+        ✔ Should reject claiming disputed assertions
+        ✔ Should reject claiming already claimed rewards
+      Disputed Reward Claiming
+        ✔ Should allow winner to claim disputed rewards after settlement
+        ✔ Should allow disputer to claim when they win
+        ✔ Should reject claiming before settlement
+        ✔ Should reject claiming already claimed rewards
+      Refund Claiming
+        ✔ Should allow asserter to claim refund for assertions without proposals
+        ✔ Should reject refund claiming for assertions with proposals
+        ✔ Should reject claiming already claimed refunds
+    Checkpoint6
+      Dispute Settlement
+        ✔ Should allow decider to settle disputed assertions
+        ✔ Should reject settlement by non-decider
+        ✔ Should reject settling undisputed assertions
+      State Management
+        ✔ Should return correct states for different scenarios
+        ✔ Should show settled state for claimable uncontested assertions
+        ✔ Should show expired state for assertions without proposals after deadline
+        ✔ Should revert getResolution for expired assertions without proposals
+
+  Checkpoint2 - StakingOracle
+    constructor
+      ✔ wires the provided ORA token
+      ✔ mints ORA to deployer via token constructor
+    getNodeAddresses
+      ✔ returns all registered nodes in order
+    Node Registration
+      ✔ allows register with minimum stake and emits events
+      ✔ rejects insufficient stake and duplicate registration
+    Price Reporting
+      ✔ emits PriceReported and prevents double report in same bucket
+      ✔ rejects zero price and unregistered node
+      ✔ rejects when effective stake falls below minimum after missed buckets
+    Claim Reward
+      ✔ reverts when there are no unclaimed report rewards
+      ✔ mints 1 ORA per report and reverts with no additional rewards
+      ✔ accumulates rewards across multiple buckets
+    Prices by bucket
+      ✔ reverts getLatestPrice until a bucket median is recorded
+      ✔ returns median for previous bucket via getLatestPrice after recordBucketMedian
+      ✔ getPastPrice returns stored median for a finalized bucket
+      ✔ getPastPrice reverts for bucket without recorded median
+    Effective stake and addStake
+      ✔ penalizes missed buckets and floors at zero; addStake increases
+      ✔ rejects zero value stake addition
+    Slashing - deviation in past bucket
+      ✔ reverts for current bucket and for non-deviated prices
+      ✔ slashes deviated node, rewards slasher, and cannot slash again
+      ✔ slashes deviated node and removes when stake hits zero
+      ✔ verifies slashed flag is set correctly after slashing
+      ✔ reverts for exact 10% deviation threshold (should not slash)
+      ✔ reverts IndexOutOfBounds when index is out of range
+      ✔ reverts NodeNotAtGivenIndex when index doesn't match address
+      ✔ reverts MedianNotRecorded if slashing is attempted before recordBucketMedian
+    exitNode
+      ✔ reverts before waiting period and exits with effective stake after
+      ✔ reverts IndexOutOfBounds when index is out of range
+      ✔ reverts NodeNotAtGivenIndex when index doesn't match address
+    getOutlierNodes
+      ✔ returns empty array when no outliers exist
+      ✔ returns deviated node addresses
+      ✔ excludes nodes that did not report in the bucket
+      ✔ handles multiple outliers correctly
+
+  Checkpoint1
+    ✔ Should deploy and set owner
+    ✔ Should allow adding oracles and deploy SimpleOracle contracts
+    ✔ Should allow removing oracles by index
+    ✔ Should emit OracleAdded event when an oracle is added
+    ✔ Should emit OracleRemoved event when an oracle is removed
+    ✔ Should revert with IndexOutOfBounds when trying to remove non-existent oracle
+    ✔ Should revert with NoOraclesAvailable when getPrice is called with no oracles
+    ✔ Should return correct price with one oracle
+    ✔ Should return correct median price with odd number of oracles
+    ✔ Should return correct median price with even number of oracles
+    ✔ Should exclude price reports older than 24 seconds from median calculation
+    ✔ Should return empty array when no oracles are active
+    ✔ Should return correct active oracle nodes
+    ✔ Should handle edge case when all prices are stale but array is not empty
+
+
+  81 passing (3s)
+
+
+81 passing (81 mocha)
+
+╔══════════════════════════════════════════════════════════════════════════════════╗
+║                               Gas Usage Statistics                               ║
+╚══════════════════════════════════════════════════════════════════════════════════╝
+╔══════════════════════════════════════════════════════════════════════════════════╗
+║ contracts/00_Whitelist/SimpleOracle.sol:SimpleOracle                             ║
+╟───────────────────────────┬─────────┬─────────┬─────────┬─────────┬──────────────╢
+║ Function name             │ Min     │ Average │ Median  │ Max     │ #calls       ║
+╟───────────────────────────┼─────────┼─────────┼─────────┼─────────┼──────────────╢
+║ owner                     │ 23367   │ 23367   │ 23367   │ 23367   │ 1            ║
+║ setPrice                  │ 32507   │ 61007   │ 66707   │ 66707   │ 18           ║
+╚═══════════════════════════╧═════════╧═════════╧═════════╧═════════╧══════════════╝
+╔══════════════════════════════════════════════════════════════════════════════════╗
+║ contracts/00_Whitelist/WhitelistOracle.sol:WhitelistOracle                       ║
+╟───────────────────────────┬─────────┬─────────┬─────────┬─────────┬──────────────╢
+║ Function name             │ Min     │ Average │ Median  │ Max     │ #calls       ║
+╟───────────────────────────┼─────────┼─────────┼─────────┼─────────┼──────────────╢
+║ addOracle                 │ 175830  │ 184796  │ 192942  │ 192942  │ 21           ║
+║ getActiveOracleNodes      │ 23950   │ 39461   │ 44237   │ 45420   │ 4            ║
+║ getPrice                  │ 36195   │ 56139   │ 59390   │ 72999   │ 6            ║
+║ oracles                   │ 25793   │ 25798   │ 25793   │ 25805   │ 20           ║
+║ owner                     │ 23433   │ 23433   │ 23433   │ 23433   │ 1            ║
+║ removeOracle              │ 27249   │ 29520   │ 27249   │ 34061   │ 3            ║
+╟───────────────────────────┼─────────┼─────────┼─────────┼─────────┼──────────────╢
+║ Deployment                │ Min     │ Average │ Median  │ Max     │ #deployments ║
+╟───────────────────────────┼─────────┼─────────┼─────────┼─────────┼──────────────╢
+║                           │ 736679  │ 736679  │ 736679  │ 736679  │ 14           ║
+╟───────────────────────────┼─────────┼─────────┴─────────┴─────────┴──────────────╢
+║ Bytecode size             │ 3058    │                                            ║
+╚═══════════════════════════╧═════════╧════════════════════════════════════════════╝
+╔══════════════════════════════════════════════════════════════════════════════════╗
+║ contracts/01_Staking/OracleToken.sol:ORA                                         ║
+╟───────────────────────────┬─────────┬─────────┬─────────┬─────────┬──────────────╢
+║ Function name             │ Min     │ Average │ Median  │ Max     │ #calls       ║
+╟───────────────────────────┼─────────┼─────────┼─────────┼─────────┼──────────────╢
+║ approve                   │ 46341   │ 46399   │ 46401   │ 46413   │ 80           ║
+║ balanceOf                 │ 23992   │ 23992   │ 23992   │ 23992   │ 9            ║
+║ transfer                  │ 51591   │ 51599   │ 51603   │ 51603   │ 48           ║
+║ transferOwnership         │ 28663   │ 28674   │ 28675   │ 28675   │ 32           ║
+╟───────────────────────────┼─────────┼─────────┼─────────┼─────────┼──────────────╢
+║ Deployment                │ Min     │ Average │ Median  │ Max     │ #deployments ║
+╟───────────────────────────┼─────────┼─────────┼─────────┼─────────┼──────────────╢
+║                           │ 772455  │ 772455  │ 772455  │ 772455  │ 32           ║
+╟───────────────────────────┼─────────┼─────────┴─────────┴─────────┴──────────────╢
+║ Bytecode size             │ 2719    │                                            ║
+╚═══════════════════════════╧═════════╧════════════════════════════════════════════╝
+╔══════════════════════════════════════════════════════════════════════════════════╗
+║ contracts/01_Staking/StakingOracle.sol:StakingOracle                             ║
+╟───────────────────────────┬─────────┬─────────┬─────────┬─────────┬──────────────╢
+║ Function name             │ Min     │ Average │ Median  │ Max     │ #calls       ║
+╟───────────────────────────┼─────────┼─────────┼─────────┼─────────┼──────────────╢
+║ addStake                  │ 44433   │ 46013   │ 44433   │ 49173   │ 3            ║
+║ BUCKET_WINDOW             │ 21358   │ 21358   │ 21358   │ 21358   │ 52           ║
+║ claimReward               │ 67119   │ 67119   │ 67119   │ 67119   │ 2            ║
+║ exitNode                  │ 69711   │ 69711   │ 69711   │ 69711   │ 1            ║
+║ getCurrentBucketNumber    │ 21464   │ 21464   │ 21464   │ 21464   │ 16           ║
+║ getEffectiveStake         │ 24033   │ 31021   │ 33350   │ 33350   │ 4            ║
+║ getLatestPrice            │ 23828   │ 23828   │ 23828   │ 23828   │ 1            ║
+║ getNodeAddresses          │ 26096   │ 29512   │ 30650   │ 30650   │ 16           ║
+║ getOutlierNodes           │ 46201   │ 51900   │ 52472   │ 56457   │ 4            ║
+║ getPastPrice              │ 23764   │ 23764   │ 23764   │ 23764   │ 1            ║
+║ getSlashedStatus          │ 33128   │ 34999   │ 34378   │ 38114   │ 4            ║
+║ INACTIVITY_PENALTY        │ 21314   │ 21314   │ 21314   │ 21314   │ 23           ║
+║ MINIMUM_STAKE             │ 21293   │ 21293   │ 21293   │ 21293   │ 41           ║
+║ MISREPORT_PENALTY         │ 21357   │ 21357   │ 21357   │ 21357   │ 1            ║
+║ nodes                     │ 34715   │ 34723   │ 34727   │ 34727   │ 3            ║
+║ oracleToken               │ 23444   │ 23444   │ 23444   │ 23444   │ 1            ║
+║ recordBucketMedian        │ 53343   │ 57796   │ 55687   │ 65495   │ 13           ║
+║ registerNode              │ 138022  │ 153417  │ 138022  │ 177034  │ 76           ║
+║ reportPrice               │ 125431  │ 144213  │ 130253  │ 164453  │ 63           ║
+║ REWARD_PER_REPORT         │ 21381   │ 21381   │ 21381   │ 21381   │ 2            ║
+║ SLASHER_REWARD_PERCENTAGE │ 21380   │ 21380   │ 21380   │ 21380   │ 1            ║
+║ slashNode                 │ 109525  │ 110087  │ 109525  │ 111211  │ 3            ║
+║ WAITING_PERIOD            │ 21336   │ 21336   │ 21336   │ 21336   │ 1            ║
+╟───────────────────────────┼─────────┼─────────┼─────────┼─────────┼──────────────╢
+║ Deployment                │ Min     │ Average │ Median  │ Max     │ #deployments ║
+╟───────────────────────────┼─────────┼─────────┼─────────┼─────────┼──────────────╢
+║                           │ 1535172 │ 1535183 │ 1535184 │ 1535184 │ 32           ║
+╟───────────────────────────┼─────────┼─────────┴─────────┴─────────┴──────────────╢
+║ Bytecode size             │ 6740    │                                            ║
+╚═══════════════════════════╧═════════╧════════════════════════════════════════════╝
+╔══════════════════════════════════════════════════════════════════════════════════╗
+║ contracts/02_Optimistic/Decider.sol:Decider                                      ║
+╟───────────────────────────┬─────────┬─────────┬─────────┬─────────┬──────────────╢
+║ Function name             │ Min     │ Average │ Median  │ Max     │ #calls       ║
+╟───────────────────────────┼─────────┼─────────┼─────────┼─────────┼──────────────╢
+║ settleDispute             │ 59434   │ 63276   │ 64236   │ 64236   │ 5            ║
+╟───────────────────────────┼─────────┼─────────┼─────────┼─────────┼──────────────╢
+║ Deployment                │ Min     │ Average │ Median  │ Max     │ #deployments ║
+╟───────────────────────────┼─────────┼─────────┼─────────┼─────────┼──────────────╢
+║                           │ 259731  │ 259742  │ 259743  │ 259743  │ 35           ║
+╟───────────────────────────┼─────────┼─────────┴─────────┴─────────┴──────────────╢
+║ Bytecode size             │ 739     │                                            ║
+╚═══════════════════════════╧═════════╧════════════════════════════════════════════╝
+╔══════════════════════════════════════════════════════════════════════════════════╗
+║ contracts/02_Optimistic/OptimisticOracle.sol:OptimisticOracle                    ║
+╟───────────────────────────┬─────────┬─────────┬─────────┬─────────┬──────────────╢
+║ Function name             │ Min     │ Average │ Median  │ Max     │ #calls       ║
+╟───────────────────────────┼─────────┼─────────┼─────────┼─────────┼──────────────╢
+║ assertEvent               │ 163793  │ 204526  │ 208886  │ 208910  │ 31           ║
+║ claimDisputedReward       │ 56380   │ 56380   │ 56380   │ 56380   │ 3            ║
+║ claimRefund               │ 61297   │ 61297   │ 61297   │ 61297   │ 2            ║
+║ claimUndisputedReward     │ 68901   │ 68901   │ 68901   │ 68901   │ 2            ║
+║ DISPUTE_WINDOW            │ 21346   │ 21346   │ 21346   │ 21346   │ 1            ║
+║ disputeOutcome            │ 36616   │ 36616   │ 36616   │ 36616   │ 11           ║
+║ getState                  │ 23845   │ 28659   │ 29196   │ 30262   │ 8            ║
+║ MINIMUM_ASSERTION_WINDOW  │ 21326   │ 21326   │ 21326   │ 21326   │ 1            ║
+║ nextAssertionId           │ 23425   │ 23425   │ 23425   │ 23425   │ 1            ║
+║ owner                     │ 23445   │ 23445   │ 23445   │ 23445   │ 1            ║
+║ proposeOutcome            │ 79280   │ 79280   │ 79280   │ 79280   │ 22           ║
+║ setDecider                │ 30278   │ 30289   │ 30290   │ 30290   │ 35           ║
+╟───────────────────────────┼─────────┼─────────┼─────────┼─────────┼──────────────╢
+║ Deployment                │ Min     │ Average │ Median  │ Max     │ #deployments ║
+╟───────────────────────────┼─────────┼─────────┼─────────┼─────────┼──────────────╢
+║                           │ 1376133 │ 1376133 │ 1376133 │ 1376133 │ 35           ║
+╟───────────────────────────┼─────────┼─────────┴─────────┴─────────┴──────────────╢
+║ Bytecode size             │ 5799    │                                            ║
+╚═══════════════════════════╧═════════╧════════════════════════════════════════════╝
+
+

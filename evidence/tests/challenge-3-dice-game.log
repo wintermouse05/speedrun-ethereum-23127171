@@ -1,0 +1,77 @@
+
+Compiled 2 Solidity files with solc 0.8.30 (evm target: prague)
+
+Running Solidity tests
+
+
+Running Mocha tests
+
+
+  🚩 Challenge: 🎲 Dice Game
+    Checkpoint1: Receiving ETH
+	 💸 Funding RiggedRoll contract
+	 💲 RiggedRoll balance:  0.002
+      ✔ Checkpoint1: Should accept ETH transfers
+    Checkpoint2: 🔑 Rigged Contract
+      ✔ Checkpoint2: Should deploy contracts
+      ✔ Checkpoint2: Should revert if balance is less than 0.002 ethers
+	 💸 Funding RiggedRoll contract
+	 💲 RiggedRoll balance:  0.002
+      ✔ Checkpoint2: Should transfer sufficient eth to RiggedRoll
+	 💸 Funding RiggedRoll contract
+	    Dice Game Roll: 12
+	 🎲 Expect roll to be less than or equal to 5. Dice Game Roll: 2
+	    Dice Game Roll: 2
+      ✔ Checkpoint2: Should call diceGame.rollTheDice for a roll <= 5
+	 💸 Funding RiggedRoll contract
+	 🎲 Expect roll to be greater than 5. Dice Game Roll: 14
+	 ◀  Expect riggedRoll to be reverted
+      ✔ Checkpoint2: Should not call diceGame.rollTheDice for a roll > 5
+    Checkpoint3: 💵 Where's my money?!?
+	 💸 Funding RiggedRoll contract
+	 💲 Current RiggedRoll balance:  9999.985672798656704075
+	 💲 New RiggedRoll balance:  9999.987670656572876167
+      ✔ Checkpoint3: Should withdraw funds
+	 💸 Funding RiggedRoll contract
+      ✔ Checkpoint3: Should revert withdraw when amount exceeds contract balance
+
+
+  8 passing (783ms)
+
+
+8 passing (8 mocha)
+
+╔═══════════════════════════════════════════════════════════════════╗
+║                       Gas Usage Statistics                        ║
+╚═══════════════════════════════════════════════════════════════════╝
+╔═══════════════════════════════════════════════════════════════════╗
+║ contracts/DiceGame.sol:DiceGame                                   ║
+╟───────────────┬────────┬─────────┬────────┬────────┬──────────────╢
+║ Function name │ Min    │ Average │ Median │ Max    │ #calls       ║
+╟───────────────┼────────┼─────────┼────────┼────────┼──────────────╢
+║ nonce         │ 23345  │ 23345   │ 23345  │ 23345  │ 3            ║
+║ rollTheDice   │ 71348  │ 71348   │ 71348  │ 71348  │ 1            ║
+╟───────────────┼────────┼─────────┼────────┼────────┼──────────────╢
+║ Deployment    │ Min    │ Average │ Median │ Max    │ #deployments ║
+╟───────────────┼────────┼─────────┼────────┼────────┼──────────────╢
+║               │ 316880 │ 316880  │ 316880 │ 316880 │ 8            ║
+╟───────────────┼────────┼─────────┴────────┴────────┴──────────────╢
+║ Bytecode size │ 1190   │                                          ║
+╚═══════════════╧════════╧══════════════════════════════════════════╝
+╔═══════════════════════════════════════════════════════════════════╗
+║ contracts/RiggedRoll.sol:RiggedRoll                               ║
+╟───────────────┬────────┬─────────┬────────┬────────┬──────────────╢
+║ Function name │ Min    │ Average │ Median │ Max    │ #calls       ║
+╟───────────────┼────────┼─────────┼────────┼────────┼──────────────╢
+║ diceGame      │ 23432  │ 23432   │ 23432  │ 23432  │ 1            ║
+║ riggedRoll    │ 58859  │ 58859   │ 58859  │ 58859  │ 1            ║
+║ withdraw      │ 31156  │ 31156   │ 31156  │ 31156  │ 1            ║
+╟───────────────┼────────┼─────────┼────────┼────────┼──────────────╢
+║ Deployment    │ Min    │ Average │ Median │ Max    │ #deployments ║
+╟───────────────┼────────┼─────────┼────────┼────────┼──────────────╢
+║               │ 397000 │ 397000  │ 397000 │ 397000 │ 8            ║
+╟───────────────┼────────┼─────────┴────────┴────────┴──────────────╢
+║ Bytecode size │ 1358   │                                          ║
+╚═══════════════╧════════╧══════════════════════════════════════════╝
+
+

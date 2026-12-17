@@ -1,0 +1,32 @@
+# Speedrun Ethereum — 23127171
+
+Six official Scaffold-ETH 2 applications for challenges 0–5, using the current Speedrun Ethereum challenge order (December 2026).
+
+| # | Application | Source |
+|---|-------------|--------|
+| 0 | Tokenization: ERC-721 minting and transfers | [challenge-0-tokenization](challenge-0-tokenization) |
+| 1 | Crowdfunding: deadline, threshold, execution and refunds | [challenge-1-crowdfunding](challenge-1-crowdfunding) |
+| 2 | Token Vendor: ERC-20, buy, approve/sell and owner withdrawal | [challenge-2-token-vendor](challenge-2-token-vendor) |
+| 3 | Dice Game: predict rolls and withdraw winnings | [challenge-3-dice-game](challenge-3-dice-game) |
+| 4 | DEX: constant product swaps, 0.3% fee and LP shares | [challenge-4-dex](challenge-4-dex) |
+| 5 | Oracles: whitelist median, staking/slashing and optimistic disputes | [challenge-5-oracles](challenge-5-oracles) |
+
+## Run an application
+
+Requires Node.js >=22.13 and Corepack/Yarn. Each challenge is an independent Yarn workspace.
+
+```bash
+cd challenge-2-token-vendor # substitute any challenge directory
+corepack yarn install
+yarn test
+# Separate terminals:
+yarn chain
+yarn deploy
+yarn start
+```
+
+For Sepolia: fund a dedicated test wallet, run `yarn generate` or `yarn account:import`, then `yarn deploy --network sepolia`. Set `NEXT_PUBLIC_TARGET_NETWORK=sepolia` for the frontend. `SEPOLIA_RPC_URL` overrides the deployment RPC. The DEX deployment seeds 0.01 test ETH and 5 tokens. Dice Game funding uses 0.05 test ETH plus 0.01 for RiggedRoll.
+
+Original starter code, UI, and grading tests: [scaffold-eth/se-2-challenges](https://github.com/scaffold-eth/se-2-challenges), instantiated with create-eth 2.1.0. Completed contract implementations and deployment/UI changes were prepared with AI assistance. Original MIT license files are retained per challenge.
+
+Local test logs are in [evidence/tests](evidence/tests). Local tests and public submissions are separate milestones; public deployment and submission status will be recorded with actual URLs and screenshots when available. No private wallet keys are stored in this repository.
