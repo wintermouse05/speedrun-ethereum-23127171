@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { NextPage } from "next";
-import { formatEther } from "viem";
+import { formatEther, getAddress } from "viem";
 import { useAccount } from "wagmi";
 import { AddressInput } from "@scaffold-ui/components";
 import { IntegerInput } from "@scaffold-ui/debug-contracts";
@@ -119,7 +119,7 @@ const TokenVendor: NextPage = () => {
                 try {
                   await writeYourTokenAsync({
                     functionName: "transfer",
-                    args: [toAddress, multiplyTo1e18(tokensToSend)],
+                    args: [getAddress(toAddress), multiplyTo1e18(tokensToSend)],
                   });
                 } catch (err) {
                   console.error("Error calling transfer function", err);

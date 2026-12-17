@@ -94,5 +94,59 @@
     "hash": "0x38ef4ed3f1ed151df18893b46038ee915900cb70c66c400d53e29980754c4677",
     "blockNumber": 12356139,
     "status": 1
+  },
+  {
+    "label": "Whitelist report price",
+    "hash": "0x71586925779801efd91095764b77385d740b4252251fe6eecef6843ef493c71f",
+    "blockNumber": 12356143,
+    "status": 1
+  },
+  {
+    "label": "Approve oracle stake",
+    "hash": "0x250331027812ec8d39c7aedc3b3eb556771a89cd851fe94873e350df985d88a9",
+    "blockNumber": 12356144,
+    "status": 1
+  },
+  {
+    "label": "Register oracle node",
+    "hash": "0x73eaeeb0aea1a0d8e6a5527a4302644b180baba074b5c10b104d98ec81fd3508",
+    "blockNumber": 12356145,
+    "status": 1
+  },
+  {
+    "label": "Oracle node price report",
+    "hash": "0x37b0412aa444408c7113ad30ab1dfeb94656f734fb6a057b610fd6e334c77897",
+    "blockNumber": 12356146,
+    "status": 1
+  },
+  {
+    "label": "Oracle node claim reward",
+    "hash": "0x10f7fb2621c871efbf19e923436f27f26f79c1765e2175077bd97142d2fb4e73",
+    "blockNumber": 12356147,
+    "status": 1
+  },
+  {
+    "label": "Optimistic assert event",
+    "hash": "0xc3612197139e17a1c89482be191052431f64124677721966cc84aa3778a096a9",
+    "blockNumber": 12356148,
+    "status": 1
+  },
+  {
+    "label": "Optimistic propose outcome",
+    "hash": "0x24b242900b8cd1d08eecb6582b970ba842b3ecdb695e4b2fda539c283c253577",
+    "blockNumber": 12356149,
+    "status": 1
+  },
+  {
+    "label": "Dice Game winning rigged roll",
+    "hash": "0xf981fe2a38a79134c574951dbae951b542ea19b68a7a71c9e48ad30a4d7dc7dc",
+    "blockNumber": 12356154,
+    "status": 1
+  },
+  {
+    "label": "RiggedRoll owner withdrawal",
+    "hash": "0x452e1b33b77bc74e2933a8ec4e38420770704f1b51c6fa5bf4cf3e0455939586",
+    "blockNumber": 12356155,
+    "status": 1
   }
 ]

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { getAddress } from "viem";
 import { Collectible } from "./MyHoldings";
 import { Address, AddressInput } from "@scaffold-ui/components";
 import { useScaffoldWriteContract, useTargetNetwork } from "~~/hooks/scaffold-eth";
@@ -51,7 +52,7 @@ export const NFTCard = ({ nft }: { nft: Collectible }) => {
               try {
                 writeContractAsync({
                   functionName: "transferFrom",
-                  args: [nft.owner, transferToAddress, BigInt(nft.id.toString())],
+                  args: [nft.owner, getAddress(transferToAddress), BigInt(nft.id.toString())],
                 });
               } catch (err) {
                 console.error("Error calling transferFrom function", err);

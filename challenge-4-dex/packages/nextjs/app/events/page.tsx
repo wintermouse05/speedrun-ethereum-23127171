@@ -148,10 +148,10 @@ const Events: NextPage = () => {
                       return (
                         <tr key={index}>
                           <td className="text-center">
-                            <Address address={event.args?.liquidityProvider} />
+                            <Address address={event.args?.[0]} />
                           </td>
                           <td>{parseFloat(formatEther(event.args?.ethInput || 0n)).toFixed(4)}</td>
-                          <td>{parseFloat(formatEther(event.args?.tokensInput || 0n)).toFixed(4)}</td>
+                          <td>{parseFloat(formatEther(event.args?.[3] || 0n)).toFixed(4)}</td>
                           <td>{parseFloat(formatEther(event.args?.liquidityMinted || 0n)).toFixed(4)}</td>
                         </tr>
                       );
@@ -194,11 +194,11 @@ const Events: NextPage = () => {
                       return (
                         <tr key={index}>
                           <td className="text-center">
-                            <Address address={event.args?.liquidityRemover} />
+                            <Address address={event.args?.[0]} />
                           </td>
                           <td>{parseFloat(formatEther(event.args?.ethOutput || 0n)).toFixed(4)}</td>
-                          <td>{parseFloat(formatEther(event.args?.tokensOutput || 0n)).toFixed(4)}</td>
-                          <td>{parseFloat(formatEther(event.args?.liquidityWithdrawn || 0n)).toFixed(4)}</td>
+                          <td>{parseFloat(formatEther(event.args?.[2] || 0n)).toFixed(4)}</td>
+                          <td>{parseFloat(formatEther(event.args?.[1] || 0n)).toFixed(4)}</td>
                         </tr>
                       );
                     })

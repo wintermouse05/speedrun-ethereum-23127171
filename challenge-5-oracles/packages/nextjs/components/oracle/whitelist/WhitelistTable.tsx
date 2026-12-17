@@ -97,7 +97,7 @@ export const WhitelistTable = () => {
                     key={item.address}
                     index={item.originalIndex}
                     address={item.address}
-                    isActive={activeOracleNodes?.includes(item.address) ?? false}
+                    isActive={activeOracleNodes?.includes(item.address as `0x${string}`) ?? false}
                   />
                 ))
               )}

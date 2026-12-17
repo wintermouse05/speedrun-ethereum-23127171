@@ -35,7 +35,7 @@ const Dex: NextPage = () => {
   const { data: DEXBalloonBalance } = useScaffoldReadContract({
     contractName: "Balloons",
     functionName: "balanceOf",
-    args: [DEXInfo?.address?.toString()],
+    args: [DEXInfo?.address as `0x${string}` | undefined],
   });
 
   useEffect(() => {

@@ -66,7 +66,7 @@ export const NodeRow = ({ address, bucketNumber, showInlineSettings }: NodeRowWi
   const { data: currentBucketPrice } = useScaffoldReadContract({
     contractName: "StakingOracle",
     functionName: "getSlashedStatus",
-    args: [address, currentBucket ?? 0n] as const,
+    args: [address as `0x${string}`, currentBucket ?? 0n] as const,
     watch: true,
   }) as { data?: [bigint, boolean] };
 
@@ -78,7 +78,7 @@ export const NodeRow = ({ address, bucketNumber, showInlineSettings }: NodeRowWi
   const { data: addressDataAtBucket } = useScaffoldReadContract({
     contractName: "StakingOracle",
     functionName: "getSlashedStatus",
-    args: [address, (bucketNumber ?? 0n) as any],
+    args: [address as `0x${string}`, (bucketNumber ?? 0n) as any],
     query: { enabled: !isCurrentView },
   }) as { data?: [bigint, boolean] };
 
