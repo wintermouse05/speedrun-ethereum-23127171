@@ -1,0 +1,32 @@
+[
+  {
+    "challenge": 0,
+    "url": "https://sre-23127171-0.vercel.app/myNFTs",
+    "status": 200
+  },
+  {
+    "challenge": 1,
+    "url": "https://sre-23127171-1.vercel.app/crowdfund",
+    "status": 200
+  },
+  {
+    "challenge": 2,
+    "url": "https://sre-23127171-2.vercel.app/token-vendor",
+    "status": 200
+  },
+  {
+    "challenge": 3,
+    "url": "https://sre-23127171-3.vercel.app/dice",
+    "status": 200
+  },
+  {
+    "challenge": 4,
+    "url": "https://sre-23127171-4.vercel.app/dex",
+    "status": 200
+  },
+  {
+    "challenge": 5,
+    "url": "https://sre-23127171-5.vercel.app/optimistic",
+    "status": 200
+  }
+]

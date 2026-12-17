@@ -1,36 +1,44 @@
 {
   "0": {
-    "status": "ACCEPTED — đã được Speedrun Ethereum xác nhận.",
+    "status": "ACCEPTED — Speedrun Ethereum đã xác nhận đạt.",
     "appUrl": "https://sre-23127171-0.vercel.app/myNFTs",
     "contractUrl": "https://sepolia.etherscan.io/address/0x59a694be8489680ece3fb5e88569735d5efceaa1",
     "reviewAction": "ACCEPTED",
     "reviewComment": "You passed all tests on challenge-tokenization, keep it up!\n\n--\n\nCompiled 42 Solidity files successfully (evm target: paris).\n\n\n🚩 Challenge: 🎟 Tokenization 🤓\nYourCollectible\n🛰  Contract deployed on 0x5FbDB2315678afecb367f032d93F642f64180aa3\n✔ Should deploy the contract (135ms)\nmintItem()\n🧑‍🏫 Tester Address:  0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266\n⚖️ Starting balance:  0\n🔨 Minting...\n🏷  mint tx:  0x495e8dc7ad188cee5d4fa92c06320e7bfcbcd38e4cb8a210d546d46db801b2a1\n⏳ Waiting for confirmation...\n🔎 Checking new balance:  0\n✔ Should be able to mint an NFT\n✔ Should track tokens of owner by index\n\n\n\n\n3 passing (172ms)\n\n\n\n\n·············································································································\n|  \u001b[32m\u001b[1mSolidity and Network Configuration\u001b[22m\u001b[39m                                                                       │\n························|·················|···············|·················|································\n|  \u001b[36mSolidity: 0.8.20\u001b[39m     ·  \u001b[36mOptim: true\u001b[39m    ·  \u001b[36mRuns: 200\u001b[39m    ·  \u001b[36mviaIR: true\u001b[39m    ·     \u001b[36mBlock: 30,000,000 gas\u001b[39m     │\n························|·················|···············|·················|································\n|  \u001b[32m\u001b[1mMethods\u001b[22m\u001b[39m                                                                                                  │\n························|·················|···············|·················|················|···············\n|  \u001b[32m\u001b[1mContracts / Methods\u001b[22m\u001b[39m  ·  \u001b[1mMin\u001b[22m            ·  \u001b[1mMax\u001b[22m          ·  \u001b[1mAvg\u001b[22m            ·  \u001b[1m# calls\u001b[22m       ·  \u001b[1musd (avg)\u001b[22m   │\n························|·················|···············|·················|················|···············\n|  \u001b[1mYourCollectible\u001b[22m      ·                                                                                   │\n························|·················|···············|·················|················|···············\n|      mintItem         ·              \u001b[90m-\u001b[39m  ·            \u001b[90m-\u001b[39m  ·        231,692  ·             2  ·           \u001b[32m\u001b[90m-\u001b[39m\u001b[32m\u001b[39m  │\n························|·················|···············|·················|················|···············\n|  \u001b[32m\u001b[1mDeployments\u001b[22m\u001b[39m                            ·                                 ·  \u001b[1m% of limit\u001b[22m    ·              │\n························|·················|···············|·················|················|···············\n|  \u001b[1mYourCollectible\u001b[22m      ·              \u001b[90m-\u001b[39m  ·            \u001b[90m-\u001b[39m  ·      1,421,897  ·         4.7 %  ·           \u001b[32m\u001b[90m-\u001b[39m\u001b[32m\u001b[39m  │\n························|·················|···············|·················|················|···············\n|  \u001b[32m\u001b[1mKey\u001b[22m\u001b[39m                                                                                                      │\n·············································································································\n|  \u001b[35m\u001b[1m◯\u001b[22m\u001b[39m  Execution gas for this method does not include intrinsic gas overhead                                 │\n·············································································································\n|  \u001b[35m\u001b[1m△\u001b[22m\u001b[39m  Cost was non-zero but below the precision setting for the currency display (see options)              │\n·············································································································\n|  \u001b[35mToolchain:\u001b[39m  hardhat                                                                                      │\n·············································································································\n\n"
   },
   "1": {
-    "status": "REJECTED — Etherscan chưa cung cấp source code đã verify.",
+    "status": "REJECTED — bộ chấm chưa lấy được source code đã verify từ Etherscan; đang tự động theo dõi để nộp lại.",
     "appUrl": "https://sre-23127171-1.vercel.app/crowdfund",
     "contractUrl": "https://sepolia.etherscan.io/address/0xe0304d38d89be81a4b34b55dc6e57a7651c5d493",
     "reviewAction": "REJECTED",
     "reviewComment": "Can't get the contract from sepolia.etherscan.io in 0xe0304d38d89be81a4b34b55dc6e57a7651c5d493.\n\nError: Contract Source Code is not valid. Is the Contract verified?\n\nAfter fixing the issues please resubmit the challenge. If you are still having issues, join the challenge Telegram channel.\n"
   },
   "2": {
-    "status": "Đã hoàn thiện, qua kiểm thử và triển khai Sepolia; Etherscan đang chờ verify, chưa nộp thành công lên bộ chấm.",
+    "status": "REJECTED — bộ chấm chưa lấy được source code đã verify từ Etherscan; đang tự động theo dõi để nộp lại.",
     "appUrl": "https://sre-23127171-2.vercel.app/token-vendor",
-    "contractUrl": "https://sepolia.etherscan.io/address/0x107ec5684645bf92e005871cf168f25651a02452"
+    "contractUrl": "https://sepolia.etherscan.io/address/0x107ec5684645bf92e005871cf168f25651a02452",
+    "reviewAction": "REJECTED",
+    "reviewComment": "Can't get the contract from sepolia.etherscan.io in 0x107ec5684645bf92e005871cf168f25651a02452.\n\nError: Contract Source Code is not valid. Is the Contract verified?\n\nAfter fixing the issues please resubmit the challenge. If you are still having issues, join the challenge Telegram channel.\n"
   },
   "3": {
-    "status": "Đã hoàn thiện, qua kiểm thử và triển khai Sepolia; Etherscan đang chờ verify, chưa nộp thành công lên bộ chấm.",
+    "status": "REJECTED — bộ chấm chưa lấy được source code đã verify từ Etherscan; đang tự động theo dõi để nộp lại.",
     "appUrl": "https://sre-23127171-3.vercel.app/dice",
-    "contractUrl": "https://sepolia.etherscan.io/address/0xaa99005ef0058de1f7e488389aa9f9a515746bea"
+    "contractUrl": "https://sepolia.etherscan.io/address/0xaa99005ef0058de1f7e488389aa9f9a515746bea",
+    "reviewAction": "REJECTED",
+    "reviewComment": "Can't get the contract from sepolia.etherscan.io in 0xaa99005ef0058de1f7e488389aa9f9a515746bea.\n\nError: Contract Source Code is not valid. Is the Contract verified?\n\nAfter fixing the issues please resubmit the challenge. If you are still having issues, join the challenge Telegram channel.\n"
   },
   "4": {
-    "status": "Đã hoàn thiện, qua kiểm thử và triển khai Sepolia; Etherscan đang chờ verify, chưa nộp thành công lên bộ chấm.",
+    "status": "REJECTED — bộ chấm chưa lấy được source code đã verify từ Etherscan; đang tự động theo dõi để nộp lại.",
     "appUrl": "https://sre-23127171-4.vercel.app/dex",
-    "contractUrl": "https://sepolia.etherscan.io/address/0x334ec77d5da43b2c5dd96f5bbc1d98be914b92b8"
+    "contractUrl": "https://sepolia.etherscan.io/address/0x334ec77d5da43b2c5dd96f5bbc1d98be914b92b8",
+    "reviewAction": "REJECTED",
+    "reviewComment": "Can't get the contract from sepolia.etherscan.io in 0x334ec77d5da43b2c5dd96f5bbc1d98be914b92b8.\n\nError: Contract Source Code is not valid. Is the Contract verified?\n\nAfter fixing the issues please resubmit the challenge. If you are still having issues, join the challenge Telegram channel.\n"
   },
   "5": {
-    "status": "Đã hoàn thiện, qua kiểm thử và triển khai Sepolia; Etherscan đang chờ verify, chưa nộp thành công lên bộ chấm.",
+    "status": "REJECTED — bộ chấm chưa lấy được source code đã verify từ Etherscan; đang tự động theo dõi để nộp lại.",
     "appUrl": "https://sre-23127171-5.vercel.app/optimistic",
-    "contractUrl": "https://sepolia.etherscan.io/address/0x4d7b41b0a2f67211d099ed86ad6b38d085a64e12"
+    "contractUrl": "https://sepolia.etherscan.io/address/0x4d7b41b0a2f67211d099ed86ad6b38d085a64e12",
+    "reviewAction": "REJECTED",
+    "reviewComment": "Can't get the contract from sepolia.etherscan.io in 0x4d7b41b0a2f67211d099ed86ad6b38d085a64e12.\n\nError: Contract Source Code is not valid. Is the Contract verified?\n\nAfter fixing the issues please resubmit the challenge. If you are still having issues, join the challenge Telegram channel.\n"
   }
 }
