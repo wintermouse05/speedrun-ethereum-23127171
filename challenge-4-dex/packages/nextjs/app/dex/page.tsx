@@ -185,8 +185,7 @@ const Dex: NextPage = () => {
                     try {
                       await writeDexContractAsync({
                         functionName: "tokenToEth",
-                        // @ts-expect-error - Show error on frontend while sending, if user types invalid number
-                        args: [NUMBER_REGEX.test(tokenToETHAmount) ? parseEther(tokenToETHAmount) : tokenToETHAmount],
+                        args: [parseEther(tokenToETHAmount)],
                       });
                       setEthToTokenAmount("");
                       setTokenToETHAmount("");
@@ -247,8 +246,7 @@ const Dex: NextPage = () => {
                     try {
                       await writeDexContractAsync({
                         functionName: "withdraw",
-                        // @ts-expect-error - Show error on frontend while sending, if user types invalid number
-                        args: [NUMBER_REGEX.test(withdrawAmount) ? parseEther(withdrawAmount) : withdrawAmount],
+                        args: [parseEther(withdrawAmount)],
                       });
                       setWithdrawAmount("");
                       setWithdrawInputKey(k => k + 1);
@@ -297,8 +295,7 @@ const Dex: NextPage = () => {
                         functionName: "approve",
                         args: [
                           approveSpender as AddressType,
-                          // @ts-expect-error - Show error on frontend while sending, if user types invalid number
-                          NUMBER_REGEX.test(approveAmount) ? parseEther(approveAmount) : approveAmount,
+                          parseEther(approveAmount),
                         ],
                       });
                       setApproveSpender("");

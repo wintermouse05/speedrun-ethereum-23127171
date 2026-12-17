@@ -1,0 +1,21 @@
+name: Validate challenges
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        challenge: [challenge-0-tokenization, challenge-1-crowdfunding, challenge-2-token-vendor, challenge-3-dice-game, challenge-4-dex, challenge-5-oracles]
+    defaults:
+      run:
+        working-directory: ${{ matrix.challenge }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: corepack enable
+      - run: yarn install --immutable
+      - run: yarn test
+      - run: yarn next:check-types

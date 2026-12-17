@@ -45,7 +45,9 @@ export const MyHoldings = () => {
             BigInt(tokenIndex),
           ]);
 
+          if (typeof tokenId !== "bigint") throw new Error("Invalid token ID returned by contract");
           const tokenURI = await yourCollectibleContract.read.tokenURI([tokenId]);
+          if (typeof tokenURI !== "string") throw new Error("Invalid token URI returned by contract");
 
           const ipfsHash = tokenURI.replace("https://ipfs.io/ipfs/", "");
 

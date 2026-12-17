@@ -29,4 +29,6 @@ For Sepolia: fund a dedicated test wallet, run `yarn generate` or `yarn account:
 
 Original starter code, UI, and grading tests: [scaffold-eth/se-2-challenges](https://github.com/scaffold-eth/se-2-challenges), instantiated with create-eth 2.1.0. Completed contract implementations and deployment/UI changes were prepared with AI assistance. Original MIT license files are retained per challenge.
 
+All 130 official tests pass: 3 + 13 + 13 + 8 + 12 + 81. All six frontends pass `yarn next:check-types`. Re-run all contract suites with `./scripts/test-all.sh`.
+
 Local test logs are in [evidence/tests](evidence/tests). Local tests and public submissions are separate milestones; public deployment and submission status will be recorded with actual URLs and screenshots when available. No private wallet keys are stored in this repository.
